@@ -5,38 +5,45 @@
   --dark: #2d3436;
   --light: #f8f9fa;
 }
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
   font-family: "Inter", sans-serif;
 }
+
+/* Perbaikan: Gunakan min-height agar tidak terpotong di HP */
 body {
   background: #333;
   display: flex;
   justify-content: center;
-  overflow: hidden;
+  min-height: 100vh;
 }
 
 .app-window {
   width: 100%;
   max-width: 450px;
-  height: 100vh;
+  height: 100vh; /* Untuk laptop */
+  height: calc(var(--vh, 1vh) * 100); /* Untuk HP agar pas */
   background: #fff;
   display: flex;
   flex-direction: column;
   position: relative;
+  overflow: hidden;
 }
+
 .main-header {
   background: var(--red);
   color: white;
-  padding: 15px;
+  padding: 12px 15px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-shrink: 0;
 }
 .time-stamp {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   opacity: 0.8;
 }
 
@@ -44,6 +51,7 @@ body {
   display: flex;
   background: #eee;
   border-bottom: 1px solid #ddd;
+  flex-shrink: 0;
 }
 .tab-btn {
   flex: 1;
@@ -52,129 +60,138 @@ body {
   font-weight: bold;
   color: #777;
   cursor: pointer;
+  font-size: 0.8rem;
 }
 .tab-btn.active {
   color: var(--red);
-  border-bottom: 4px solid var(--red);
+  border-bottom: 3px solid var(--red);
   background: #fff;
 }
 
+/* Bagian tengah bisa di-scroll */
 .content-scroll {
   flex: 1;
   overflow-y: auto;
-  padding: 15px;
-  padding-bottom: 320px;
+  padding: 10px;
   background: var(--light);
+  /* Memberi ruang agar tidak tertutup panel bawah */
+  padding-bottom: 20px;
 }
+
 .btn-add-menu {
   width: 100%;
   padding: 10px;
-  margin-bottom: 15px;
+  margin-bottom: 10px;
   border: 2px dashed #bbb;
   background: #fff;
   border-radius: 8px;
   cursor: pointer;
+  font-size: 0.8rem;
 }
 
 .grid-menu {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
 }
 .card-menu {
   background: #fff;
-  padding: 12px;
-  border-radius: 10px;
+  padding: 10px;
+  border-radius: 8px;
   border: 1px solid #ddd;
   cursor: pointer;
 }
 .card-menu .price {
   color: var(--red);
   font-weight: bold;
-  font-size: 1.1rem;
+  font-size: 1rem;
+}
+.card-menu h4 {
+  font-size: 0.85rem;
+  margin: 2px 0;
 }
 .card-menu .stock {
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   color: #888;
 }
 
+/* PANEL KASIR - Ini yang kita perbaiki agar pas di HP */
 .checkout-panel {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
+  flex-shrink: 0; /* Mencegah panel ini mengecil/hilang */
   background: #fff;
-  padding: 15px;
-  box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
-  border-radius: 20px 20px 0 0;
+  padding: 12px;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 15px 15px 0 0;
+  z-index: 10;
 }
+
 .input-nama {
   width: 100%;
-  padding: 10px;
+  padding: 8px;
   border: 1px solid #ddd;
-  border-radius: 8px;
-  margin-bottom: 10px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
 }
+
+/* Keranjang dibuat lebih pendek di HP agar tombol naik */
 .cart-box {
-  max-height: 100px;
+  max-height: 80px;
   overflow-y: auto;
   border-bottom: 1px solid #eee;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .item-cart {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 5px 0;
-  border-bottom: 1px dashed #eee;
-  font-size: 0.85rem;
+  padding: 4px 0;
+  font-size: 0.8rem;
 }
 .qty-btn {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border: 1px solid #ddd;
   background: #fff;
-  cursor: pointer;
   border-radius: 4px;
+  font-weight: bold;
 }
 
 .payment-section {
   background: #fffcf0;
-  padding: 10px;
-  border-radius: 8px;
-  margin-bottom: 10px;
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
 }
 .row-total {
   display: flex;
   justify-content: space-between;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: bold;
   color: var(--red);
-  margin-bottom: 5px;
 }
 .row-input {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.9rem;
-  margin-top: 5px;
+  font-size: 0.85rem;
+  margin-top: 4px;
 }
 .row-input input {
-  width: 90px;
+  width: 80px;
   text-align: right;
   padding: 2px;
-}
-.highlight {
-  font-weight: bold;
-  color: var(--orange);
+  border: 1px solid #ccc;
 }
 
+/* Tombol disejajarkan */
 .button-group {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 10px;
+  display: flex;
+  gap: 8px;
 }
 .btn-orange {
+  flex: 1;
   background: var(--orange);
   color: #fff;
   border: none;
@@ -182,8 +199,10 @@ body {
   border-radius: 8px;
   font-weight: bold;
   cursor: pointer;
+  font-size: 0.85rem;
 }
 .btn-green {
+  flex: 2;
   background: var(--green);
   color: #fff;
   border: none;
@@ -191,39 +210,36 @@ body {
   border-radius: 8px;
   font-weight: bold;
   cursor: pointer;
+  font-size: 0.85rem;
 }
 
+/* Area Laporan & Antrean */
 .stat-card {
   background: var(--green);
   color: #fff;
-  padding: 15px;
-  border-radius: 10px;
+  padding: 12px;
+  border-radius: 8px;
   text-align: center;
-  margin-bottom: 15px;
+  margin-bottom: 10px;
 }
 .order-card {
   background: #fff;
   padding: 10px;
   border-radius: 8px;
-  margin-bottom: 10px;
-  border-left: 5px solid var(--orange);
+  margin-bottom: 8px;
   border: 1px solid #ddd;
-  border-left-width: 5px;
+  border-left: 5px solid var(--orange);
 }
 
 .print-only {
   display: none;
 }
 @media print {
-  body {
-    background: white;
-  }
   .app-window {
     display: none !important;
   }
   .print-only {
     display: block !important;
     font-family: monospace;
-    width: 100%;
   }
 }
